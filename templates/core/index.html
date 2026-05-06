@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta si tu vehículo puede circular según la restricción Pico y Placa de Ecuador.">
+    <title>Pico y Placa — Consulta vehicular Ecuador</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/htmx.min.js' %}" defer></script>
+</head>
+<body>
+    <div class="page">
+
+        <header class="header">
+            <h1 class="header__title">Pico y Placa</h1>
+            <p class="header__subtitle">Consulta si tu vehículo puede circular</p>
+            <div class="header__badges">
+                <span class="badge">Ecuador</span>
+                <span class="badge">07:00–09:30</span>
+                <span class="badge">16:00–19:30</span>
+            </div>
+        </header>
+
+        <main class="card">
+            <form
+                id="circulation-form"
+                method="post"
+                action="{% url 'index' %}"
+                hx-post="{% url 'index' %}"
+                hx-target="#result"
+                hx-swap="innerHTML"
+                hx-indicator="#spinner"
+            >
+                {% csrf_token %}
+
+                <div class="field">
+                    <label class="field__label" for="{{ form.plate.id_for_label }}">
+                        Número de placa
+                    </label>
+                    {{ form.plate }}
+                    {% if form.plate.errors %}
+                        <ul class="field__errors">
+                            {% for error in form.plate.errors %}<li>{{ error }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label class="field__label" for="{{ form.date.id_for_label }}">Fecha</label>
+                        {{ form.date }}
+                        {% if form.date.errors %}
+                            <ul class="field__errors">
+                                {% for error in form.date.errors %}<li>{{ error }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="{{ form.time.id_for_label }}">Hora</label>
+                        {{ form.time }}
+                        {% if form.time.errors %}
+                            <ul class="field__errors">
+                                {% for error in form.time.errors %}<li>{{ error }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <button class="btn" type="submit">
+                    <span id="spinner" class="spinner htmx-indicator"></span>
+                    Consultar
+                </button>
+            </form>
+        </main>
+
+        <div id="result">
+            {% if result %}{% include "core/partials/result.html" %}{% endif %}
+        </div>
+
+    </div>
+</body>
+</html>

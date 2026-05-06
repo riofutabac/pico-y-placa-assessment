@@ -1,0 +1,27 @@
+{% if result.can_circulate is None %}
+<div class="result result--error">
+    <div class="result__header">
+        <svg class="result__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        <div class="result__title">Placa inválida</div>
+    </div>
+    <div class="result__reason">{{ result.reason }}</div>
+</div>
+{% elif result.can_circulate %}
+<div class="result result--allowed">
+    <div class="result__header">
+        <svg class="result__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <div class="result__title">Sí puede circular</div>
+    </div>
+    <div class="result__reason">{{ result.reason }}</div>
+    <div class="result__plate">{{ result.plate_normalized }}</div>
+</div>
+{% else %}
+<div class="result result--denied">
+    <div class="result__header">
+        <svg class="result__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+        <div class="result__title">No puede circular</div>
+    </div>
+    <div class="result__reason">{{ result.reason }}</div>
+    <div class="result__plate">{{ result.plate_normalized }}</div>
+</div>
+{% endif %}
